@@ -16,7 +16,8 @@
          sort)))
 
 (defn- read-forms [path]
-  (with-open [r (java.io.PushbackReader. (io/reader path))]
+  (with-open [r (java.io.PushbackReader.
+                 (java.io.StringReader. (str/replace (slurp path) "::" ":")))]
     (let [eof (Object.)]
       (binding [*read-eval* false]
         (loop [acc []]
