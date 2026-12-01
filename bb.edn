@@ -8,7 +8,9 @@
                           kmet.mcp.test-client
                           kmet.mcp.test-transport
                           kmet.mcp.test-transport-http
-                          kmet.mcp.test-transport-stdio]]
+                          kmet.mcp.test-self-contained
+                          kmet.mcp.test-transport-stdio
+                          kmet.mcp.test-time-boundary]]
                 (doseq [ns-sym nss] (require ns-sym))
                 (let [{:keys [fail error]} (apply run-tests nss)]
                   (when (pos? (+ fail error))
