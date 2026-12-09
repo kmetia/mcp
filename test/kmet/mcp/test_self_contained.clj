@@ -1,8 +1,7 @@
 (ns kmet.mcp.test-self-contained
   "Guard: kmet.mcp.* may require only kmet.host.*, kmet.net.* and kmet.mcp.*
    namespaces, statically or through a literal `(requiring-resolve 'kmet.…)`."
-  (:require [clojure.java.io :as io]
-            [clojure.string :as str]
+  (:require [clojure.string :as str]
             [clojure.test :refer [deftest is]]
             [babashka.fs :as fs]))
 

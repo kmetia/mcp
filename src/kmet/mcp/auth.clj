@@ -49,16 +49,16 @@
    quoted strings. An auth-param value is a quoted-string (RFC 9110
    §11.2), so it may contain a comma — a plain split would truncate it."
   [s]
-  (loop [chars (seq s) quoted? false escaped? false buf "" out []]
+  (loop [chars (seq s) quoted? false escaped? false buf [] out []]
     (if-let [c (first chars)]
       (let [r (rest chars)]
         (cond
-          escaped? (recur r true false (str buf c) out)
-          (and quoted? (= c \\)) (recur r true true (str buf c) out)
-          (= c \") (recur r (not quoted?) false (str buf c) out)
-          (and (not quoted?) (= c \,)) (recur r false false "" (conj out buf))
-          :else (recur r quoted? false (str buf c) out)))
-      (conj out buf))))
+          escaped? (recur r true false (conj buf c) out)
+          (and quoted? (= c \\)) (recur r true true (conj buf c) out)
+          (= c \") (recur r (not quoted?) false (conj buf c) out)
+          (and (not quoted?) (= c \,)) (recur r false false [] (conj out (apply str buf)))
+          :else (recur r quoted? false (conj buf c) out)))
+      (conj out (apply str buf)))))
 
 (defn parse-www-authenticate
   "The auth-param map of a `WWW-Authenticate: Bearer ...` challenge:
